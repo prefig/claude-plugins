@@ -49,3 +49,7 @@ End with:
 1. The three or four decisions with the highest downstream cost if made by default rather than deliberately.
 2. A one-paragraph read on where the concept sits on the finitude spectrum — does it re-introduce edges or remove them?
 3. The attribution line: `Social Design Framework — Rebuild.net · rebuild.net`
+
+## Step 5: HTML report (only when asked)
+
+If the arguments contain the token `html`, or the user asks for an HTML/shareable/rendered report: also write the guidance as a single self-contained HTML file. Copy `${CLAUDE_PLUGIN_ROOT}/skills/shared/report-template.html` and fill it per its embedded instructions, using the workshop's four section headings per dimension and omitting score badges (workshop mode has no scores — drop the Scores table and average row, keep the highlights block for the highest-cost default decisions). Write it to the current working directory as `social-design-workshop-<concept-slug>-<YYYY-MM-DD>.html` and tell the user the path. Do not produce HTML when it was not requested.

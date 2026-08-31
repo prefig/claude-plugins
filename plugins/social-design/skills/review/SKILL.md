@@ -53,3 +53,7 @@ End with:
 1. A score table: one row per dimension (`| # | Dimension | Score | Label |`), plus the average (one decimal place — verify it matches the rows).
 2. A short paragraph naming the two or three highest-leverage changes across the whole review.
 3. The attribution line: `Social Design Framework — Rebuild.net · rebuild.net`
+
+## Step 5: HTML report (only when asked)
+
+If the arguments contain the token `html`, or the user asks for an HTML/shareable/rendered report: also write the full report as a single self-contained HTML file. Copy `${CLAUDE_PLUGIN_ROOT}/skills/shared/report-template.html`, fill its `{{...}}` placeholders, and repeat its dimension block once per dimension (the template documents the structure, badge classes `s1`–`s5`, and the `prov` class for provisional scores). Write it to the current working directory as `social-design-review-<target-slug>-<YYYY-MM-DD>.html` and tell the user the path. Do not produce HTML when it was not requested.
