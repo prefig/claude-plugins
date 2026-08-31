@@ -13,6 +13,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/shared/framework.md` in full before analyzing
 
 ## Step 2: Detect the target
 
+First, if the arguments end with `html` as a standalone final word (an output modifier, not part of a URL, path, or the description text), strip it and remember that HTML output was requested (Step 5). Then detect the target on the remainder.
+
 State which mode you chose at the start of your output. In order:
 
 1. **Empty arguments** — do not produce a report. Ask the user for a platform URL, a codebase path (or "this codebase"), or a description, then stop.
@@ -58,4 +60,4 @@ Print the report in the conversation. Write it to a markdown file only when the 
 
 ## Step 5: HTML report (only when asked)
 
-If the arguments contain the token `html`, or the user asks for an HTML/shareable/rendered report: also write the full report as a single self-contained HTML file. Copy `${CLAUDE_PLUGIN_ROOT}/skills/shared/report-template.html`, fill its `{{...}}` placeholders, and repeat its dimension block once per dimension (the template documents the structure, badge classes `s1`–`s5`, and the `prov` class for provisional scores). Write it to the current working directory as `social-design-review-<target-slug>-<YYYY-MM-DD>.html` and tell the user the path. Do not produce HTML when it was not requested.
+If Step 2 stripped a trailing `html` modifier, or the user asks for an HTML/shareable/rendered report: also write the full report as a single self-contained HTML file. Copy `${CLAUDE_PLUGIN_ROOT}/skills/shared/report-template.html`, fill its `{{...}}` placeholders, and repeat its dimension block once per dimension (the template documents the structure, badge classes `s1`–`s5`, and the `prov` class for provisional scores). Write it to the current working directory as `social-design-review-<target-slug>-<YYYY-MM-DD>.html` and tell the user the path. Do not produce HTML when it was not requested.

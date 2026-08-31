@@ -13,6 +13,8 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/shared/framework.md` in full before analyzing
 
 ## Step 2: Take in the concept
 
+First, if the arguments end with `html` as a standalone final word (an output modifier, not part of a path or the concept prose), strip it and remember that HTML output was requested (Step 5). Then read the remainder as the concept input.
+
 - If `$ARGUMENTS` is empty: ask for a concept description or a path to concept docs, then stop.
 - If `$ARGUMENTS` contains one or more file/directory paths: read them (concept docs, pitch material, wireframe descriptions) and ground the guidance in their content.
 - Otherwise treat the text as the concept. A one-line concept is workable: flag what is undecided as design considerations rather than inventing specifics.
@@ -54,4 +56,4 @@ Print the guidance in the conversation. Write it to a markdown file only when th
 
 ## Step 5: HTML report (only when asked)
 
-If the arguments contain the token `html`, or the user asks for an HTML/shareable/rendered report: also write the guidance as a single self-contained HTML file. Copy `${CLAUDE_PLUGIN_ROOT}/skills/shared/report-template.html` and fill it per its embedded instructions, using the workshop's four section headings per dimension and omitting score badges (workshop mode has no scores — drop the Scores table and average row, keep the highlights block for the highest-cost default decisions). Write it to the current working directory as `social-design-workshop-<concept-slug>-<YYYY-MM-DD>.html` and tell the user the path. Do not produce HTML when it was not requested.
+If Step 2 stripped a trailing `html` modifier, or the user asks for an HTML/shareable/rendered report: also write the guidance as a single self-contained HTML file. Copy `${CLAUDE_PLUGIN_ROOT}/skills/shared/report-template.html` and fill it per its embedded instructions, using the workshop's four section headings per dimension and omitting score badges (workshop mode has no scores — drop the Scores table and average row, keep the highlights block for the highest-cost default decisions). Write it to the current working directory as `social-design-workshop-<concept-slug>-<YYYY-MM-DD>.html` and tell the user the path. Do not produce HTML when it was not requested.
