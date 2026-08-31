@@ -1,0 +1,21 @@
+{
+  "name": "prefig",
+  "owner": {
+    "name": "prefig",
+    "email": "tevans-ext@sofinnovapartners.com"
+  },
+  "description": "Plugins from the prefig org. Currently: social-design — run the Social Design Framework audit (Rebuild.net) natively in Claude Code.",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "social-design",
+      "source": "./plugins/social-design",
+      "description": "Audit a social platform or codebase across the 13 Social Design Framework dimensions, or map a new platform concept across them before building.",
+      "version": "0.1.0",
+      "displayName": "Social Design Review",
+      "license": "MIT",
+      "category": "design",
+      "tags": ["social-design", "audit", "dark-patterns", "rebuild"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "social-design",
+  "displayName": "Social Design Review",
+  "description": "Run the Social Design Framework audit (Rebuild.net) natively in Claude Code: score a platform or codebase across 13 dimensions, or map a new platform concept before building.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Theodore Evans",
+    "url": "https://github.com/prefig"
+  },
+  "repository": "https://github.com/prefig/claude-plugins",
+  "license": "MIT",
+  "keywords": ["social-design", "audit", "dark-patterns", "design-workshop", "rebuild"]
+}
