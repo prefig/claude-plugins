@@ -20,7 +20,7 @@ State which mode you chose at the start of your output. In order:
    - If the URL cannot be fetched at all: say so and ask for a description instead of inventing findings.
    - If only logged-out/marketing surfaces were fetchable (login-gated dimensions like Presence, Relationships, Reputation, Groups unobservable): say so, mark those dimensions' scores **provisional — low evidence**, and invite the user to supply a usage description before treating the report as final.
    - Distinguish clearly between what the fetched pages show (quote real copy) and what rests on general knowledge of the platform.
-3. **Path or "this codebase"** — read the actual code and copy rather than asking the user to describe the product. Prioritize: README and docs describing the product; UI copy, templates/components; settings/preferences surfaces; notification logic; signup/onboarding and deletion flows; data export; feed/ranking logic. Bound the pass: read what the 13 dimensions need, not the whole tree.
+3. **Path or "this codebase"** — read the actual code and copy rather than asking the user to describe the product. Prioritize: README and docs describing the product; UI copy, templates/components; settings/preferences surfaces; notification logic; signup/onboarding and deletion flows; data export; feed/ranking logic. Bound the pass: read what the 13 dimensions need, not the whole tree. If a prescribed surface does not exist (no deletion flow, no export), treat the absence itself as evidence for the relevant dimension. Where a claim depends on runtime or operational behavior that code cannot show (actual moderation practice, real notification volume), mark the affected score **provisional — low evidence**, same as the URL shallow-evidence rule.
 4. **Anything else non-empty** — treat the text as the platform description.
 
 ## Step 3: Analyze all 13 dimensions
@@ -44,7 +44,7 @@ Rules:
 - **Score**: an integer 1-5 with its label (1 Harmful, 2 Problematic, 3 Adequate, 4 Good, 5 Exemplary). Append "(provisional — low evidence)" when the shallow-evidence rule applies.
 - **Dark Patterns Detected**: name each pattern from the dimension's vocabulary (or "None detected"), the EDPB category where one applies, and **where it lives** — the screen, control, flow step, state, or (for code targets) file/component — with the observed evidence. Fold the interface fix into Recommendations.
 - **Recommendations** (3-5 bullets): concrete and actionable. Where a light pattern from the dimension's list counters a detected dark pattern, name it and describe the specific change (which element moves, which state gets designed, which words change). Reach beyond the listed patterns only when none fit.
-- **European Perspective**: one paragraph on aligning this dimension with participation, the commons, and democratic empowerment; cite regulation by article where it applies.
+- **European Perspective**: one paragraph on aligning this dimension with participation, the commons, and democratic empowerment; cite regulation by article where it applies. When the target is already EU-values-native, keep these paragraphs short and distinct rather than repeating the same alignment claim thirteen times.
 
 ## Step 4: Summary
 
@@ -52,7 +52,9 @@ End with:
 
 1. A score table: one row per dimension (`| # | Dimension | Score | Label |`), plus the average (one decimal place — verify it matches the rows).
 2. A short paragraph naming the two or three highest-leverage changes across the whole review.
-3. The attribution line: `Social Design Framework — Rebuild.net · rebuild.net`
+3. The attribution line: `Social Design Framework — Rebuild.net (https://rebuild.net)`
+
+Print the report in the conversation. Write it to a markdown file only when the user asks for a file (the HTML path below has its own rule).
 
 ## Step 5: HTML report (only when asked)
 

@@ -48,7 +48,9 @@ End with:
 
 1. The three or four decisions with the highest downstream cost if made by default rather than deliberately.
 2. A one-paragraph read on where the concept sits on the finitude spectrum — does it re-introduce edges or remove them?
-3. The attribution line: `Social Design Framework — Rebuild.net · rebuild.net`
+3. The attribution line: `Social Design Framework — Rebuild.net (https://rebuild.net)`
+
+Print the guidance in the conversation. Write it to a markdown file only when the user asks for a file (the HTML path below has its own rule).
 
 ## Step 5: HTML report (only when asked)
 
